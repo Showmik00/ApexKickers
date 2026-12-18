@@ -257,25 +257,51 @@ if(loadFromHash()){
     document.body.classList.add('public-view');
     // Hide manager-only elements
     const sidebarActions = document.querySelector('.sidebar-actions');
-    if(sidebarActions) sidebarActions.style.display='none';
+    // Keep sidebar visible in public view
+  if(sidebarActions) sidebarActions.style.display='block';
     const styles = document.createElement('style');
     styles.innerHTML = `
       body.public-view .card-edit-icon,
-      body.public-view .sidebar-actions,
       body.public-view .actions button,
       body.public-view .team-edit-actions,
       body.public-view input.score { pointer-events: none; border-color: transparent !important; background: transparent !important; }
       body.public-view input.score::-webkit-inner-spin-button,
       body.public-view input.score::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
-      body.public-view .card-edit-icon, body.public-view .sidebar-actions { display: none !important; }
+      body.public-view .card-edit-icon { display: none !important; }
       body.public-view #deployBtn { display: none !important; }
+      /* Keep sidebar visible but read-only */
+      body.public-view .sidebar-actions button { opacity: 0.6; pointer-events: none; }
+      body.public-view .sidebar-actions .status { opacity: 1; pointer-events: auto; }
       .view-only-badge { background: #f3ce70; color: #10131b; padding: 6px 12px; border-radius: 8px; font-size: 11px; font-weight: 800; text-align: center; margin-bottom: 12px; }
+      /* Floating publish button in public view */
+      .pub-deploy-btn {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: linear-gradient(100deg,#67e8c2,#2dd4bf)!important;
+        color:#042f2e!important;
+        border:0!important;
+        padding:12px 20px!important;
+        border-radius:25px!important;
+        font-weight:700!important;
+        box-shadow:0 4px 12px rgba(0,0,0,.2);
+        z-index:1000;
+        cursor:pointer;
+        transition:all .3s ease;
+      }
+      .pub-deploy-btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.3)}
     `;
     document.head.appendChild(styles);
     const badge=document.createElement('div');
     badge.className='view-only-badge';
     badge.innerHTML='🔒 READ ONLY MODE';
     document.querySelector('.sidebar')?.prepend(badge);
+    // Add floating publish button
+    const pubBtn=document.createElement('button');
+    pubBtn.className='pub-deploy-btn';
+    pubBtn.textContent='🚀 Publish to GitHub Pages';
+    pubBtn.onclick=deployToGitHub;
+    document.body.appendChild(pubBtn);
   });
 }
 if(!localStorage.getItem('apexKickersManagerData_groupdraw_v2') && !isPublicMode){data.r1Groups=null;data.r1Matches=[];data.r12Groups={A:[],B:[]};data.r12Matches=[];data.knockout={qf:[1,2,3,4].map(i=>({id:`QF${i}`,label:`Quarterfinal ${i}`,home:null,away:null,hs:'',as:'',penWinner:''})),sf:[1,2].map(i=>({id:`SF${i}`,label:`Semifinal ${i}`,home:null,away:null,hs:'',as:'',penWinner:''})),final:[{id:'FIN',label:'Grand Final (Trophy Match)',home:null,away:null,hs:'',as:'',penWinner:''}]};}
