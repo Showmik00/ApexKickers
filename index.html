@@ -205,7 +205,7 @@ body{background:radial-gradient(900px 500px at 85% -10%,#203a54 0%,transparent 6
     <button onclick="chooseBackupFolder()">📁 Set Auto-Backup Folder</button>
     <button onclick="document.getElementById('importFile').click()">Import JSON</button>
     <input id="importFile" type="file" accept=".json,application/json" hidden onchange="importJSON(event)">
-    <button onclick="deployToGitHub()" id="deployBtn" class="deploy-btn" title="Deploy to GitHub Pages (requires setup)">🚀 Deploy to GitHub Pages</button>
+    <button onclick="publishToGitHub()" id="publishBtn" class="deploy-btn" title="Publish to GitHub Pages">🚀 Publish</button>
   </div>
 </aside>
 <div class="main-shell">
@@ -261,47 +261,22 @@ if(loadFromHash()){
   if(sidebarActions) sidebarActions.style.display='block';
     const styles = document.createElement('style');
     styles.innerHTML = `
-      body.public-view .card-edit-icon,
-      body.public-view .actions button,
-      body.public-view .team-edit-actions,
+      /* Public view: hide ALL sidebar action buttons - viewer only */
+      body.public-view .sidebar-actions { display: none !important; }
+      body.public-view .card-edit-icon { display: none !important; }
       body.public-view input.score { pointer-events: none; border-color: transparent !important; background: transparent !important; }
       body.public-view input.score::-webkit-inner-spin-button,
       body.public-view input.score::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+      body.public-view .actions button { pointer-events: none; opacity: 0.4; }
+      body.public-view .team-edit-actions { display: none !important; }
       body.public-view .card-edit-icon { display: none !important; }
-      body.public-view #deployBtn { display: none !important; }
-      /* Keep sidebar visible but read-only */
-      body.public-view .sidebar-actions button { opacity: 0.6; pointer-events: none; }
-      body.public-view .sidebar-actions .status { opacity: 1; pointer-events: auto; }
       .view-only-badge { background: #f3ce70; color: #10131b; padding: 6px 12px; border-radius: 8px; font-size: 11px; font-weight: 800; text-align: center; margin-bottom: 12px; }
-      /* Floating publish button in public view */
-      .pub-deploy-btn {
-        position: fixed;
-        bottom: 20px;
-        right: 20px;
-        background: linear-gradient(100deg,#67e8c2,#2dd4bf)!important;
-        color:#042f2e!important;
-        border:0!important;
-        padding:12px 20px!important;
-        border-radius:25px!important;
-        font-weight:700!important;
-        box-shadow:0 4px 12px rgba(0,0,0,.2);
-        z-index:1000;
-        cursor:pointer;
-        transition:all .3s ease;
-      }
-      .pub-deploy-btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.3)}
     `;
     document.head.appendChild(styles);
     const badge=document.createElement('div');
     badge.className='view-only-badge';
-    badge.innerHTML='🔒 READ ONLY MODE';
+    badge.innerHTML='🔒 VIEWER MODE - Read Only';
     document.querySelector('.sidebar')?.prepend(badge);
-    // Add floating publish button
-    const pubBtn=document.createElement('button');
-    pubBtn.className='pub-deploy-btn';
-    pubBtn.textContent='🚀 Publish to GitHub Pages';
-    pubBtn.onclick=deployToGitHub;
-    document.body.appendChild(pubBtn);
   });
 }
 if(!localStorage.getItem('apexKickersManagerData_groupdraw_v2') && !isPublicMode){data.r1Groups=null;data.r1Matches=[];data.r12Groups={A:[],B:[]};data.r12Matches=[];data.knockout={qf:[1,2,3,4].map(i=>({id:`QF${i}`,label:`Quarterfinal ${i}`,home:null,away:null,hs:'',as:'',penWinner:''})),sf:[1,2].map(i=>({id:`SF${i}`,label:`Semifinal ${i}`,home:null,away:null,hs:'',as:'',penWinner:''})),final:[{id:'FIN',label:'Grand Final (Trophy Match)',home:null,away:null,hs:'',as:'',penWinner:''}]};}
@@ -604,17 +579,25 @@ function shareTournament(){
   });
 }
 
-function deployToGitHub(){
-  const btn = document.getElementById('deployBtn');
+function saveToLocal(){
+  const status = document.getElementById('saveStatus');
+  if (status) status.textContent = '● Saving to backup folder...';
+  persist();
+  setTimeout(() => {
+    if (status) status.textContent = '● Saved';
+  }, 1000);
+}
+
+function publishToGitHub(){
+  const btn = document.getElementById('publishBtn');
   const status = document.getElementById('saveStatus');
 
   // Check if we're already on GitHub Pages
   const isGitHubPages = window.location.hostname.includes('github.io') || window.location.hostname.includes('githubusercontent.com');
 
   if (isGitHubPages) {
-    // Already on GitHub Pages - just trigger a rebuild by pushing an empty commit
     if (status) status.textContent = '● Already on GitHub Pages! Push any change to redeploy.';
-    setTimeout(() => { if (status) status.textContent = '● Changes saved'; }, 4000);
+    setTimeout(() => { if (status) status.textContent = '● Saved'; }, 4000);
     return;
   }
 
@@ -623,11 +606,9 @@ function deployToGitHub(){
   const repoBranch = localStorage.getItem('apexKickersGitHubBranch') || 'main';
 
   if (!repoUrl) {
-    // First time setup - prompt for GitHub repo
     const repo = prompt('Enter your GitHub repository URL (e.g., https://github.com/username/repo):');
     if (!repo) return;
 
-    // Extract owner/repo from URL
     const match = repo.match(/github\.com\/([^\/]+)\/([^\/\.]+)/);
     if (!match) {
       alert('Invalid GitHub URL format. Use: https://github.com/username/repo');
@@ -637,33 +618,28 @@ function deployToGitHub(){
     const owner = match[1];
     const repoName = match[2];
 
-    // Store repo info
     localStorage.setItem('apexKickersGitHubRepo', `${owner}/${repoName}`);
     localStorage.setItem('apexKickersGitHubBranch', repoBranch);
 
-    // Show instructions
-    alert(`GitHub repo saved: ${owner}/${repoName}\n\nTo enable one-click deploy:\n1. Go to GitHub repo Settings → Pages\n2. Set Source to "GitHub Actions"\n3. Add a Personal Access Token (classic) with "repo" and "workflow" scopes as secret named "GH_TOKEN"\n4. Enable "Read and write permissions" in Settings → Actions → General\n\nThen click Deploy again!`);
+    alert(`GitHub repo saved: ${owner}/${repoName}\n\nSetup:\n1. Go to repo Settings → Pages → Source: GitHub Actions\n2. Add secret GH_TOKEN (Personal Access Token with repo & workflow scopes)\n3. Enable Read and write permissions in Settings → Actions\n\nThen click Publish again!`);
     return;
   }
 
-  // Trigger deployment via GitHub API
   btn.disabled = true;
-  btn.textContent = '⏳ Deploying...';
-  if (status) status.textContent = '● Triggering GitHub Pages deployment...';
+  btn.textContent = '⏳ Publishing...';
+  if (status) status.textContent = '● Publishing to GitHub Pages...';
 
-  // Get GitHub token from user (in real app, this would be a secret)
-  const token = prompt('Enter your GitHub Personal Access Token (with repo & workflow scopes):');
+  const token = prompt('Enter your GitHub Personal Access Token (repo & workflow scopes):');
   if (!token) {
     btn.disabled = false;
-    btn.textContent = '🚀 Deploy to GitHub Pages';
-    if (status) status.textContent = '● Deployment cancelled';
-    setTimeout(() => { if (status) status.textContent = '● Changes saved'; }, 2000);
+    btn.textContent = '🚀 Publish';
+    if (status) status.textContent = '● Publish cancelled';
+    setTimeout(() => { if (status) status.textContent = '● Saved'; }, 2000);
     return;
   }
 
   const [owner, repoName] = repoUrl.split('/');
 
-  // Trigger workflow_dispatch event
   fetch(`https://api.github.com/repos/${owner}/${repoName}/actions/workflows/deploy-pages.yml/dispatches`, {
     method: 'POST',
     headers: {
@@ -675,12 +651,12 @@ function deployToGitHub(){
   })
   .then(response => {
     if (response.ok) {
-      if (status) status.textContent = '● Deployment triggered! Check GitHub Actions tab.';
-      btn.textContent = '✅ Deployed!';
+      if (status) status.textContent = '● Published! Check GitHub Actions.';
+      btn.textContent = '✅ Published';
       setTimeout(() => {
         btn.disabled = false;
-        btn.textContent = '🚀 Deploy to GitHub Pages';
-        if (status) status.textContent = '● Changes saved';
+        btn.textContent = '🚀 Publish';
+        if (status) status.textContent = '● Saved';
       }, 5000);
     } else {
       throw new Error(`GitHub API error: ${response.status}`);
@@ -688,10 +664,10 @@ function deployToGitHub(){
   })
   .catch(err => {
     console.error(err);
-    if (status) status.textContent = '● Deploy failed: ' + err.message;
+    if (status) status.textContent = '● Publish failed: ' + err.message;
     btn.disabled = false;
-    btn.textContent = '🚀 Deploy to GitHub Pages';
-    setTimeout(() => { if (status) status.textContent = '● Changes saved'; }, 4000);
+    btn.textContent = '🚀 Publish';
+    setTimeout(() => { if (status) status.textContent = '● Saved'; }, 4000);
   });
 }
 
