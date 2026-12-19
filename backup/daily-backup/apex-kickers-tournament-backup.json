@@ -1,0 +1,316 @@
+{
+  "teams": [
+    {
+      "id": "T1",
+      "slotNumber": 1,
+      "group1": "B",
+      "playerName": "MAMABRAZIL",
+      "clubName": "Brazil",
+      "color": "#febe10",
+      "image": "data:image/jpeg;base64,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",
+      "payment": "Paid - Cash"
+    },
+    {
+      "id": "T2",
+      "slotNumber": 2,
+      "group1": "A",
+      "playerName": "TEAM 2.O",
+      "clubName": "Arsenal FC",
+      "color": "#ef0107",
+      "image": "",
+      "payment": "Paid - Cash"
+    },
+    {
+      "id": "T3",
+      "slotNumber": 3,
+      "group1": "D",
+      "playerName": "ARNOB",
+      "clubName": "Real Madrid",
+      "color": "#febe10",
+      "image": "",
+      "payment": "Paid - Cash"
+    },
+    {
+      "id": "T4",
+      "slotNumber": 4,
+      "group1": "D",
+      "playerName": "SAJIB",
+      "clubName": "Paris Saint-Germain",
+      "color": "#004170",
+      "image": "",
+      "payment": "Paid - Cash"
+    },
+    {
+      "id": "T5",
+      "slotNumber": 5,
+      "group1": "C",
+      "playerName": "PRONOB",
+      "clubName": "Inter Milan",
+      "color": "#010e80",
+      "image": "",
+      "payment": "Paid - Cash"
+    },
+    {
+      "id": "T6",
+      "slotNumber": 6,
+      "group1": "C",
+      "playerName": "SAGOR",
+      "clubName": "AC Milan",
+      "color": "#fb090b",
+      "image": "",
+      "payment": "Paid - Cash"
+    },
+    {
+      "id": "T7",
+      "slotNumber": 7,
+      "group1": "D",
+      "playerName": "AVISHEK",
+      "clubName": "Manchester City",
+      "color": "#6cabdd",
+      "image": "",
+      "payment": "Paid - Cash"
+    },
+    {
+      "id": "T8",
+      "slotNumber": 8,
+      "group1": "A",
+      "playerName": "ARGHO",
+      "clubName": "Liverpool FC",
+      "color": "#c8102e",
+      "image": "",
+      "payment": "Paid - Cash"
+    },
+    {
+      "id": "T9",
+      "slotNumber": 9,
+      "group1": "D",
+      "playerName": "APU JR",
+      "clubName": "Bayer Leverkusen",
+      "color": "#e32221",
+      "image": "",
+      "payment": "Paid - Cash"
+    },
+    {
+      "id": "T10",
+      "slotNumber": 10,
+      "group1": "B",
+      "playerName": "SOURAV-SSG",
+      "clubName": "Tottenham Hotspur",
+      "color": "#132257",
+      "image": "",
+      "payment": "Pending"
+    },
+    {
+      "id": "T11",
+      "slotNumber": 11,
+      "group1": "A",
+      "playerName": "SHIPON",
+      "clubName": "Juventus",
+      "color": "#ffffff",
+      "image": "",
+      "payment": "Pending"
+    },
+    {
+      "id": "T12",
+      "slotNumber": 12,
+      "group1": "C",
+      "playerName": "AVIRAJ",
+      "clubName": "Atlético Madrid",
+      "color": "#cb3524",
+      "image": "",
+      "payment": "Pending"
+    },
+    {
+      "id": "T13",
+      "slotNumber": 13,
+      "group1": "A",
+      "playerName": "LINKON",
+      "clubName": "FC Bayern München",
+      "color": "#dc052d",
+      "image": "",
+      "payment": "Pending"
+    },
+    {
+      "id": "T14",
+      "slotNumber": 14,
+      "group1": "B",
+      "playerName": "HRIDOY",
+      "clubName": "SSC Napoli",
+      "color": "#12a0d7",
+      "image": "",
+      "payment": "Pending"
+    },
+    {
+      "id": "T15",
+      "slotNumber": 15,
+      "group1": "C",
+      "playerName": "AKASH",
+      "clubName": "Manchester United",
+      "color": "#da291c",
+      "image": "",
+      "payment": "Pending"
+    },
+    {
+      "id": "T16",
+      "slotNumber": 16,
+      "group1": "B",
+      "playerName": "AVIRAJ-2",
+      "clubName": "Borussia Dortmund",
+      "color": "#fde100",
+      "image": "",
+      "payment": "Pending"
+    }
+  ],
+  "r1Matches": [],
+  "r12Groups": {
+    "A": [],
+    "B": []
+  },
+  "r12Matches": [],
+  "knockout": {
+    "qf": [
+      {
+        "id": "QF1",
+        "label": "Quarterfinal 1",
+        "home": null,
+        "away": null,
+        "hs": "",
+        "as": "",
+        "penWinner": ""
+      },
+      {
+        "id": "QF2",
+        "label": "Quarterfinal 2",
+        "home": null,
+        "away": null,
+        "hs": "",
+        "as": "",
+        "penWinner": ""
+      },
+      {
+        "id": "QF3",
+        "label": "Quarterfinal 3",
+        "home": null,
+        "away": null,
+        "hs": "",
+        "as": "",
+        "penWinner": ""
+      },
+      {
+        "id": "QF4",
+        "label": "Quarterfinal 4",
+        "home": null,
+        "away": null,
+        "hs": "",
+        "as": "",
+        "penWinner": ""
+      }
+    ],
+    "sf": [
+      {
+        "id": "SF1",
+        "label": "Semifinal 1",
+        "home": null,
+        "away": null,
+        "hs": "",
+        "as": "",
+        "penWinner": ""
+      },
+      {
+        "id": "SF2",
+        "label": "Semifinal 2",
+        "home": null,
+        "away": null,
+        "hs": "",
+        "as": "",
+        "penWinner": ""
+      }
+    ],
+    "final": [
+      {
+        "id": "FIN",
+        "label": "Grand Final (Trophy Match)",
+        "home": null,
+        "away": null,
+        "hs": "",
+        "as": "",
+        "penWinner": ""
+      }
+    ]
+  },
+  "tournamentSchedule": {
+    "startDate": "2026-12-16",
+    "finalDate": "2026-12-25",
+    "format": "Round 1: 4 groups x 4 teams; top 3 from each group qualify. Round 12: 2 groups x 6 teams; top 4 from each qualify for quarter-finals.",
+    "qualification": {
+      "round1": {
+        "A": "Top 3",
+        "B": "Top 3",
+        "C": "Top 3",
+        "D": "Top 3"
+      },
+      "round12": {
+        "groupA": [
+          "A1",
+          "A2",
+          "A3",
+          "B1",
+          "B2",
+          "B3"
+        ],
+        "groupB": [
+          "C1",
+          "C2",
+          "C3",
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "advance": "Top 4 from each group"
+      }
+    },
+    "dates": {
+      "round1": [
+        "2026-12-16",
+        "2026-12-17",
+        "2026-12-18"
+      ],
+      "round12": [
+        "2026-12-19",
+        "2026-12-20",
+        "2026-12-21",
+        "2026-12-22"
+      ],
+      "quarterFinal": "2026-12-23",
+      "semiFinal": "2026-12-24",
+      "final": "2026-12-25"
+    },
+    "notes": "Round 12 team IDs are intentionally unassigned until Round 1 standings are finalized. Seed labels identify qualifying positions."
+  },
+  "r1Groups": {
+    "A": [
+      "T1",
+      "T2",
+      "T3",
+      "T4"
+    ],
+    "B": [
+      "T5",
+      "T6",
+      "T7",
+      "T8"
+    ],
+    "C": [
+      "T9",
+      "T10",
+      "T11",
+      "T12"
+    ],
+    "D": [
+      "T13",
+      "T14",
+      "T15",
+      "T16"
+    ]
+  }
+}

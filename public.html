@@ -1,81 +1,381 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Apex Kickers • Tournament Viewer</title>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>APEX KICKERS - Tournament Viewer</title>
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Apex Kickers • Tournament Viewer</title>
 <style>
-:root{--bg:#0b1420;--panel:#121d2d;--panel2:#152135;--line:#26364a;--text:#e8edf5;--muted:#8b9cb5;--accent:#1fb86a;--gold:#e9c36b;--blue:#3b82f6;--danger:#ef4444}
-*{box-sizing:border-box}
-body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;min-height:100vh}
-.wrap{max-width:1200px;margin:0 auto;padding:24px}
-h1,h2,h3,h4{margin:0 0 10px;color:#f4d47e}
-h1{font-size:clamp(28px,4vw,42px);letter-spacing:.02em}
-h2{font-size:clamp(22px,3vw,30px)}
-h3{font-size:clamp(18px,2.5vw,22px);color:var(--gold)}
-p{color:var(--muted)}
+/* ----- VARIABLES & ROOT ----- */
+:root{
+  --bg:#0b1020;
+  --panel:#121a2d;
+  --panel2:#18233b;
+  --line:#293653;
+  --text:#edf3ff;
+  --muted:#9eacc8;
+  --accent:#67e8c2;
+  --gold:#f7c96b;
+  --danger:#ff7b88;
+  --blue:#86aaff
+}
+
+/* ----- BASE RESET ----- */
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh
+}
 a{color:var(--gold);text-decoration:none}
 a:hover{text-decoration:underline}
 img{max-width:100%;height:auto}
-input,select,textarea{background:var(--panel);border:1px solid var(--line);color:var(--text);padding:10px 12px;border-radius:8px;font:inherit;width:100%}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
-button{background:var(--panel2);color:var(--text);border:1px solid var(--line);padding:10px 16px;border-radius:8px;font:inherit;cursor:pointer;font-weight:600;transition:all .2s}
-button:hover{border-color:var(--gold);color:var(--gold)}
-button.primary{background:linear-gradient(100deg,#e0b54d,#ffe49a);color:#17130a;border:0}
-button.primary:hover{filter:brightness(1.05)}
-button:disabled{opacity:.5;cursor:not-allowed}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:20px}
-.panel h3{display:flex;align-items:center;gap:10px;margin-bottom:16px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
-.stat{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center}
-.stat b{display:block;font-size:28px;color:var(--gold);line-height:1}
-.stat span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-@media(max-width:900px){.grid2{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:480px){.stats{grid-template-columns:1fr}.wrap{padding:12px}}
-.table{width:100%;border-collapse:collapse;font-size:14px}
-.table th,.table td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)}
-.table th{color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.08em;background:var(--panel2);position:sticky;top:0}
-.table tr:hover td{background:rgba(233,195,107,.04)}
-.table .pos{font-weight:700;color:var(--gold);width:40px}
-.table .team{display:flex;align-items:center;gap:10px}
-.table .team img{width:32px;height:32px;border-radius:50%;object-fit:cover}
-.table .avatar{width:32px;height:32px;border-radius:50%;background:#506080;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff}
-.match{display:grid;grid-template-columns:1fr 1fr 60px 12px 60px 1fr;gap:10px;align-items:center;padding:12px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;margin-bottom:8px}
-.match .date{font-size:12px;color:var(--muted);font-weight:600}
-.match .side{font-size:13px}
-.match .score{width:60px;text-align:center;background:var(--bg);color:var(--gold);border:1px solid var(--line);border-radius:6px;padding:8px;font-weight:700;font-size:16px}
-.match .muted{color:var(--muted)}
-.match .meta{font-size:11px;color:var(--muted);text-align:right}
+
+/* ----- LAYOUT ----- */
+.wrap{max-width:1320px;margin:auto;padding:22px}
+.top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  flex-wrap:wrap;
+  margin-bottom:20px
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:13px
+}
+.brand h1{font-size:21px;margin:0}
+.brand p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.hero{
+  background:linear-gradient(110deg,#182a42,#142038);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:22px;
+  margin-bottom:17px
+}
+.hero h2{font-size:24px;margin:0 0 6px}
+.hero p{margin:0;color:var(--muted)}
+.top-label{display:none}
+
+/* ----- TABS ----- */
+.tabs{
+  display:flex;
+  gap:7px;
+  overflow:auto;
+  padding:4px 0 14px;
+  margin-bottom:10px
+}
+.tabs button{
+  white-space:nowrap;
+  background:transparent;
+  color:var(--muted)
+}
+.tabs button.active{
+  background:var(--accent);
+  color:#082019;
+  border-color:var(--accent)
+}
+.tab-active{display:block}
+.tab-inactive{display:none}
+
+/* ----- STATS ----- */
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  margin:15px 0
+}
+.stat{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:15px
+}
+.stat span{display:block;color:var(--muted);font-size:12px}
+.stat strong{font-size:25px}
+
+/* ----- PANELS ----- */
+.panel{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:15px;
+  margin-bottom:14px
+}
+.panel h3{margin:0 0 12px;font-size:17px}
+
+/* ----- GRID2 ----- */
+.grid2{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px
+}
+
+/* ----- TEAM GRID ----- */
+.teamgrid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:10px
+}
+.team{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:var(--panel2);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:10px
+}
+.avatar{
+  width:42px;
+  height:42px;
+  flex:none;
+  border-radius:12px;
+  object-fit:cover;
+  background:#283650;
+  display:grid;
+  place-items:center;
+  font-weight:800
+}
+.team b{display:block}
+.team small{color:var(--muted)}
+.team .tag{
+  margin-left:auto;
+  font-size:11px;
+  color:var(--accent)
+}
+
+/* ----- TABLE ----- */
+.tablewrap{overflow:auto}
+table{
+  border-collapse:collapse;
+  width:100%;
+  min-width:580px
+}
+th,td{
+  text-align:left;
+  padding:10px 9px;
+  border-bottom:1px solid var(--line);
+  white-space:nowrap
+}
+th{
+  font-size:11px;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:.07em
+}
+td.num,th.num{text-align:center}
+
+/* ----- MATCH ----- */
+.matchlist{display:grid;gap:8px}
+.match{
+  display:grid;
+  grid-template-columns:90px minmax(100px,1fr) 48px 18px 48px minmax(100px,1fr) 112px;
+  gap:8px;
+  align-items:center;
+  background:var(--panel2);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:10px
+}
+.match .date{font-size:12px;color:var(--muted)}
+.match .side{overflow:hidden;text-overflow:ellipsis}
+.match .side:last-of-type{text-align:right}
+.score{
+  width:48px;
+  text-align:center;
+  background:#0d1527;
+  color:var(--text);
+  border:1px solid #3a4a68;
+  border-radius:8px;
+  padding:7px
+}
+.match .meta{display:none}
+.match.completed .score{background:#0d2a1b;border-color:#2e6b4a}
+.match.completed{border-left:3px solid var(--accent)}
+
+/* ----- MINI CARDS ----- */
 .mini-card{display:flex;align-items:center;gap:6px;font-size:12px}
-.mini-avatar{width:56px;height:56px;border-radius:50%;background:#506080;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff}
-.mini-card img{border-radius:50%}
-.player-card-mini{min-width:0}
-.player-card-mini .mini-card{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini-avatar{
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  background:#506080;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:16px;font-weight:700;color:#fff
+}
+.mini-avatar img{border-radius:50%}
+
+/* ----- NEWS LINE (auto-animating) ----- */
 .news-line{margin:16px 0}
-.news-container{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px;overflow:hidden;position:relative}
-.news-carousel{display:flex;gap:24px;animation:newsScroll 30s linear infinite;width:max-content}
+.news-container{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:16px;
+  overflow:hidden;
+  position:relative
+}
+.news-carousel{
+  display:flex;
+  gap:24px;
+  animation:newsScroll 30s linear infinite;
+  width:max-content
+}
 .news-carousel:hover{animation-play-state:paused}
-@keyframes newsScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-.news-track{display:flex;gap:24px;min-width:max-content}
-.news-section{display:flex;flex-direction:column;gap:12px;min-width:380px;flex-shrink:0}
-.news-label{font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:8px;position:relative}
-.news-label.result::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 1.5s ease-in-out infinite}
-.news-label.upcoming::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--blue);animation:pulse 1.5s ease-in-out infinite}
-.news-card{background:linear-gradient(135deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:16px;transition:all .3s ease;position:relative;overflow:hidden}
-.news-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent);opacity:0;transition:opacity .3s}
+@keyframes newsScroll{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(-50%)}
+}
+@keyframes pulse{
+  0%,100%{opacity:1;transform:scale(1)}
+  50%{opacity:.5;transform:scale(1.2)}
+}
+
+/* NEWS STYLES (adapted from index) */
+.news-section{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  min-width:380px;
+  flex-shrink:0
+}
+.news-label{
+  font-size:11px;
+  font-weight:800;
+  color:var(--gold);
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:8px
+}
+.news-label::before{
+  content:'';
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  animation:pulse 1.5s ease-in-out infinite
+}
+.news-label.result::before{background:var(--accent)}
+.news-label.upcoming::before{background:var(--blue)}
+.news-items{display:flex;flex-direction:column;gap:10px}
+.news-card{
+  background:linear-gradient(135deg,var(--panel2),var(--panel));
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:16px;
+  transition:all .3s ease;
+  position:relative;overflow:hidden
+}
+.news-card::before{
+  content:'';
+  position:absolute;
+  left:0;
+  top:0;
+  bottom:0;
+  width:4px;
+  background:var(--accent);
+  opacity:0;
+  transition:opacity .3s
+}
 .news-card.upcoming::before{background:var(--blue)}
-.news-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px #0008;border-color:var(--gold)}
+.news-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 12px 32px #0008;
+  border-color:var(--gold)
+}
 .news-card:hover::before{opacity:1}
-.news-team-big{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
-.news-avatar-wrap{position:relative;width:72px;height:72px}
-.news-avatar{width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid var(--line);background:var(--panel2)}
-.news-avatar-placeholder{width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:#fff;border:3px solid var(--line)}
-.news-team-name{font-weight:700;font-size:14px;color:var(--text);text-align:center;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.news-vs-big{font-size:28px;font-weight:800;color:var(--gold);text-shadow:0 0 16px #e9c36b88;letter-spacing:.1em}
-.news-score-big{font-size:28px;font-weight:800;color:var(--accent);min-width:80px;text-align:center}
-.news-date{font-size:11px;color:var(--muted);margin-top:8px;text-align:center}
-.news-divider{width:1px;height:80px;background:linear-gradient(var(--line),var(--gold),var(--line));margin:0 12px;flex-shrink:0}
+.news-card-header{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:12px
+}
+.news-badge{
+  font-size:10px;
+  font-weight:700;
+  padding:4px 10px;
+  border-radius:20px;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+  color:#082019;
+  background:var(--accent)
+}
+.news-card.upcoming .news-badge{
+  background:var(--blue);
+  color:#082019
+}
+.news-stage{
+  font-size:11px;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:.05em
+}
+.news-match{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:20px
+}
+.news-team-big{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  flex:1;
+  min-width:0
+}
+.news-avatar-wrap{
+  position:relative;
+  width:72px;
+  height:72px
+}
+.news-avatar{
+  width:72px;
+  height:72px;
+  border-radius:50%;
+  object-fit:cover;
+  border:3px solid var(--line);
+  background:var(--panel2)
+}
+.news-avatar-placeholder{
+  width:72px;
+  height:72px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:20px;font-weight:800;color:#fff;border:3px solid var(--line)
+}
+.news-team-name{
+  font-weight:700;font-size:14px;color:var(--text);
+  text-align:center;
+  max-width:120px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap
+}
+.news-vs-big{
+  font-size:28px;font-weight:800;color:var(--gold);
+  text-shadow:0 0 16px #e9c36b88;letter-spacing:.1em
+}
+.news-score-big{
+  font-size:28px;font-weight:800;color:var(--accent);min-width:80px;text-align:center
+}
+.news-date{
+  font-size:11px;color:var(--muted);margin-top:8px;text-align:center
+}
+.news-divider{
+  width:1px;height:80px;
+  background:linear-gradient(var(--line),var(--gold),var(--line));
+  margin:0 12px;
+  flex-shrink:0
+}
 @media(max-width:900px){
   .news-carousel{animation:none}
   .news-track{flex-wrap:wrap;justify-content:center}
@@ -87,481 +387,466 @@ button:disabled{opacity:.5;cursor:not-allowed}
   .news-section{min-width:100%}
   .news-divider{width:80px;height:1px;margin:12px 0}
 }
-.rules-regulations{margin-top:24px}
-.rules-content{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:16px}
-@media(max-width:700px){.rules-content{grid-template-columns:1fr}}
-.rules-lang h4{color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:12px}
-.rules-lang ol{padding-left:20px;line-height:1.8;color:var(--muted);font-size:14px}
-.rules-lang ol li{margin-bottom:8px}
-.empty{color:var(--muted);text-align:center;padding:40px 20px}
-.view-only-badge{background:var(--gold);color:#082019;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:.05em;display:inline-block;margin-bottom:16px}
-.error{background:rgba(239,68,68,.15);border:1px solid var(--danger);color:var(--danger);padding:16px;border-radius:10px;text-align:center}
-.error button{margin-top:12px}
-.tabs{display:flex;gap:4px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:4px;margin-bottom:20px;flex-wrap:wrap;justify-content:center}
-.tab{background:transparent;border:0;color:var(--muted);padding:10px 16px;border-radius:8px;font-weight:600;font-size:13px;transition:all .2s}
-.tab:hover{color:var(--text)}
-.tab.active{background:var(--accent);color:#082019}
-.tab-content{display:none}
-.tab-content.active{display:block}
-.home-hero{position:relative;border-radius:20px;overflow:hidden;background:linear-gradient(135deg,#0c1a2a 0%,#152135 100%);border:1px solid var(--line);padding:40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;margin-bottom:24px}
-.home-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,#d9a83b12 70%,transparent);pointer-events:none}
-.home-copy{position:relative;z-index:1;max-width:600px}
-.eyebrow{color:var(--gold);font-size:11px;font-weight:850;letter-spacing:.25em}
-.home-copy h2{font-size:clamp(34px,5vw,64px);line-height:1;margin:14px 0 5px;color:#f4d47e;text-shadow:0 4px 20px #d29b3044;letter-spacing:.04em}
-.home-copy h3{font-size:clamp(16px,2vw,23px);margin:0;color:#fff;letter-spacing:.12em}
-.home-copy p{color:var(--muted);font-size:15px;margin:17px 0 22px}
-.home-meta{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:24px}
-.home-meta span{font-size:10px;letter-spacing:.1em;border:1px solid #82652e;background:#171f2d;padding:7px 10px;border-radius:30px;color:#f2d17c}
-.home-enter{background:linear-gradient(100deg,#e0b54d,#ffe49a)!important;color:#17130a!important;padding:12px 18px!important}
-.home-logo-wrap{width:min(34%,310px);flex:none;position:relative;z-index:1}
-.home-logo-wrap img{width:100%;display:block;object-fit:contain;filter:none}
-@media(max-width:800px){.home-logo-wrap{display:none}}
-.knockout-bracket{display:flex;gap:24px;overflow-x:auto;padding:8px 4px}
-.ko-column{flex:1;min-width:280px}
-.ko-column h4{text-align:center;color:var(--gold);margin-bottom:16px;font-size:14px;text-transform:uppercase;letter-spacing:.08em}
-.ko-match{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:16px;position:relative}
-.ko-match.completed{border-left:3px solid var(--accent)}
-.ko-teams{display:flex;align-items:center;gap:8px}
-.ko-team{display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--bg);border-radius:8px;border:1px solid var(--line)}
-.ko-team.winner{border-color:var(--accent);background:rgba(31,184,106,.1)}
-.ko-team .team-info{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
-.ko-team img,.ko-team .avatar{width:28px;height:28px;border-radius:50%}
-.ko-team .score{font-weight:800;color:var(--gold);font-size:16px}
-@media(max-width:900px){.knockout-bracket{flex-direction:column}.ko-column{min-width:0}}
+
+/* ----- SIDEBAR/CONTROL HIDING IN VIEWER MODE ----- */
+.viewer-mode .actions{display:none!important}
+.viewer-mode .status{display:none!important}
+.viewer-mode .tabs .tab-inactive{display:none!important}
+.viewer-mode .tab-active{display:block!important}
+.viewer-mode .editgrid{display:none!important}
+.viewer-mode .foot{display:none!important}
+.viewer-mode .card-edit-icon{display:none!important}
+.viewer-mode input.score{pointer-events:none;border-color:transparent!important;background:transparent!important}
+.viewer-mode input.score::-webkit-inner-spin-button,
+.viewer-mode input.score::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.viewer-mode .actions button{pointer-events:none;opacity:0.4}
+.viewer-mode .team-edit-actions{display:none!important}
+.viewer-mode .card-edit-icon{display:none!important}
+
+/* ----- VIEW-ONLY BADGE ----- */
+.view-only-badge{
+  background:var(--gold);
+  color:#082019;
+  padding:6px 12px;
+  border-radius:8px;
+  font-size:11px;
+  font-weight:800;
+  text-align:center;
+  margin-bottom:12px;
+  display:block
+}
+
+/* ----- RESPONSIVE ----- */
+@media(max-width:600px){
+  .wrap{padding:12px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .grid2{grid-template-columns:1fr}
+  .match{grid-template-columns:1fr 1fr 42px 12px 42px 1fr}
+  .match .date{grid-column:1/-1}
+  .match .meta{display:none}
+  .match .side:last-of-type{text-align:right}
+  .editgrid{grid-template-columns:1fr 1fr}
+}
 </style>
 </head>
 <body>
+
+<!-- VIEW-ONLY BADGE (injected by JS if no hash, shown always in viewer) -->
+<div class="view-only-badge" id="viewOnlyBadge"
+     style="display:none;">
+  🔒 View Only - Tournament Data Loaded from Link
+</div>
+
 <div class="wrap">
-<div class="view-only-badge">🔒 View Only - Tournament Data Loaded from Link</div>
 
-<div class="home-hero" id="homeHero">
-  <div class="home-copy">
-    <div class="eyebrow">WELCOME TO THE ARENA</div>
-    <h2>APEX KICKERS</h2>
-    <h3>E-FOOTBALL TOURNAMENT</h3>
-    <p>Play with passion. Compete with respect. Win with glory.</p>
-    <div class="home-meta">
-      <span>16 TEAMS</span>
-      <span>4 GROUPS</span>
-      <span>1 CHAMPION</span>
-    </div>
-  </div>
-  <div class="home-logo-wrap">
-    <img id="logoImg" src="" alt="Apex Kickers logo">
-  </div>
-</div>
-
-<div class="stats" id="stats"></div>
-
-<div class="tabs" role="tablist">
-  <button class="tab active" role="tab" data-tab="overview" onclick="switchTab('overview')">🏠 Overview</button>
-  <button class="tab" role="tab" data-tab="groups" onclick="switchTab('groups')">📊 Group Tables</button>
-  <button class="tab" role="tab" data-tab="schedule" onclick="switchTab('schedule')">📅 Full Schedule</button>
-  <button class="tab" role="tab" data-tab="knockout" onclick="switchTab('knockout')">🏆 Knockout Stage</button>
-  <button class="tab" role="tab" data-tab="rules" onclick="switchTab('rules')">📋 Rules & Regulations</button>
-</div>
-
-<div id="overview" class="tab-content active">
-  <div id="news-line" class="news-line"></div>
-</div>
-
-<div id="groups" class="tab-content">
-  <div class="grid2" id="groupTables"></div>
-</div>
-
-<div id="schedule" class="tab-content">
-  <div class="schedule-filters" role="radiogroup" aria-label="Filter matches">
-    <button class="filter-btn active" data-filter="all" onclick="setScheduleFilter('all')">All Matches</button>
-    <button class="filter-btn" data-filter="upcoming" onclick="setScheduleFilter('upcoming')">⏰ Upcoming</button>
-    <button class="filter-btn" data-filter="completed" onclick="setScheduleFilter('completed')">✅ Completed</button>
-  </div>
-  <div id="scheduleList"></div>
-</div>
-
-<div id="knockout" class="tab-content">
-  <div class="knockout-bracket" id="knockoutBracket"></div>
-</div>
-
-<div id="rules" class="tab-content">
-  <section class="panel rules-regulations">
-    <h3>📋 Rules & Regulations / নিয়ম ও বিধি</h3>
-    <div class="rules-content">
-      <div class="rules-lang">
-        <h4>English</h4>
-        <ol>
-          <li>Each match will be played as best of 2 (2 matches per pairing).</li>
-          <li>Quarter Finals will be divided into 2 groups: Group A (positions 1–4) and Group B (positions 5–8). Semi Finals and Final will be single matches. There will also be a 3rd place match.</li>
-          <li>If a match is discontinued due to network issues, a rematch will be granted. If network issues occur again in the rematch, the opponent will be awarded the win. If the result is 3-1, 4-1, 5-1 or higher (goal difference ≥3) at 70–80 minutes, the opponent will be awarded the win.</li>
-          <li>Match Result screenshot must be submitted.</li>
-          <li>Penalties apply for cheating or misconduct.</li>
-          <li>Match Results cannot be changed without proof.</li>
-          <li>All matches must be played on the scheduled date unless both parties agree to reschedule.</li>
-          <li>Players must use their registered team/club. No guest players allowed.</li>
-          <li>Disputes will be resolved by tournament admins. Their decision is final.</li>
-          <li>Unsportsmanlike conduct may result in disqualification.</li>
-        </ol>
-      </div>
-      <div class="rules-lang">
-        <h4>বাংলা</h4>
-        <ol>
-          <li>প্রতিটি ম্যাচ বেস্ট অফ ২ (দুটি ম্যাচ) পদ্ধতিতে খেলা হবে।</li>
-          <li>কোয়ার্টার ফাইনাল দুটি গ্রুপে ভাগ হবে: গ্রুপ এ (অবস্থান ১–৪) এবং গ্রুপ বি (অবস্থান ৫–৮)। সেমি ফাইনাল ও ফাইনাল একক ম্যাচ হবে। ৩য় স্থানের ম্যাচও থাকবে।</li>
-          <li>নেটওয়ার্ক সমস্যায় ম্যাচ বন্ধ হলে রিম্যাচ দেওয়া হবে। রিম্যাচেও নেটওয়ার্ক সমস্যা হলে বিপক্ষকে জয় ঘোষণা করা হবে। ৭০–৮০ মিনিটে ফলাফল ৩-১, ৪-১, ৫-১ বা অধিক (গোল পার্থক্য ≥৩) হলে বিপক্ষকে জয় দেওয়া হবে।</li>
-          <li>ম্যাচ রেজাল্টের স্ক্রিনশট জমা দিতে হবে।</li>
-          <li>ছল বা দুর্বęzyবহারের জন্য শাস্তি প্রযোজ্য।</li>
-          <li>প্রমাণ ছাড়া ম্যাচ রেজাল্ট পরিবর্তন করা যাবে না।</li>
-          <li>উভয় পক্ষের সম্মতিতে ব্যতীত নির্ধারিত তারিখে সব ম্যাচ খেলতে হবে।</li>
-          <li>খেলোয়াৗরদের রেজিস্টার্ড টিম/ক্লাব ব্যবহার করতে হবে। অভ শুরু খেলোৗর অনুমোদিত নয়।</li>
-          <li>বিবাদ টুয়ার্নামেন্ট অ্যাডমিনরা সমাধান করবেন। তাদের সিদ্ধান্ত চূড়ান্ত।</li>
-          <li>অনুচিত আচরণে ডিসকোয়ালিফিকেশন হতে পারে।</li>
-        </ol>
+  <div class="top">
+    <div class="brand">
+      <div class="logo">AK</div>
+      <div>
+        <h1>Apex Kickers</h1>
+        <p>Tournament Manager · 16–25 December 2026</p>
       </div>
     </div>
-  </section>
-</div>
+    <div class="top-label">PLAY · COMPETE · WIN</div>
+  </div>
 
-<div class="panel" style="margin-top:24px;text-align:center;color:var(--muted);font-size:13px">
-  APEX KICKERS E-Football Tournament Management System • Shared Link View
-</div>
+  <!-- HERO / BANNER -->
+  <div class="hero">
+    <div class="home-copy">
+      <div class="eyebrow">WELCOME TO THE ARENA</div>
+      <h2>Apex Kickers</h2>
+      <h3>E-Football Tournament</h3>
+      <p>Play with passion. Compete with respect. Win with glory.</p>
+    </div>
+    <div class="home-logo-wrap">
+      <!-- Logo would go here -->
+    </div>
+  </div>
 
-<div class="panel" style="margin-top:24px;text-align:center;color:var(--muted);font-size:13px">
-  APEX KICKERS E-Football Tournament Management System • Shared Link View
-</div>
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat"><span>16</span><strong>Registered teams</strong></div>
+    <div class="stat"><span>4</span><strong>First-round groups</strong></div>
+    <div class="stat"><span>12</span><strong>Round 12 qualifiers</strong></div>
+    <div class="stat"><span>25 Dec</span><strong>Grand Final</strong></div>
+  </div>
 
-<div class="view-only-badge">🔒 View Only - Tournament Data Loaded from Link</div>
-</div>
+  <!-- TABS NAVIGATION (hidden controls in viewer) -->
+  <div class="tabs" role="tablist">
+    <button class="tab active" role="tab" data-tab="overview"
+            onclick="switchTab('overview')">🏠 Overview</button>
+    <button class="tab" role="tab" data-tab="groups"
+            onclick="switchTab('groups')">📊 Group Tables</button>
+    <button class="tab" role="tab" data-tab="schedule"
+            onclick="switchTab('schedule')">📅 Full Schedule</button>
+    <button class="tab" role="tab" data-tab="knockout"
+            onclick="switchTab('knockout')">🏆 Knockout Stage</button>
+    <button class="tab" role="tab" data-tab="rules"
+            onclick="switchTab('rules')">📋 Rules & Regulations</button>
+  </div>
+
+  <!-- OVERVIEW TAB -->
+  <div id="overview" class="tab-content active">
+
+    <div class="grid2">
+
+      <!-- GROUP TABLES SECTION -->
+      <div id="groups" class="tab-pane tab-inactive">
+        <div class="grid2" id="groupTables"></div>
+      </div>
+
+      <!-- SCHEDULE SECTION -->
+      <div id="schedule" class="tab-pane tab-inactive">
+        <section class="panel">
+          <h3>Full Schedule</h3>
+          <div class="table-wrap"><table>
+            <thead><tr><th>#</th><th>Stage</th><th>Teams</th><th>Score</th><th>Match ID</th></tr></thead>
+            <tbody id="scheduleList"></tbody>
+          </table></div>
+        </section>
+      </div>
+
+      <!-- KNOCKOUT SECTION -->
+      <div id="knockout" class="tab-pane tab-inactive">
+        <section class="panel">
+          <h3>Knockout Stage</h3>
+          <div id="knockoutBracket"></div>
+        </section>
+      </div>
+
+    </div> <!-- end grid2 -->
+
+    <!-- SIDEBAR / ACTIONS (hidden in viewer) -->
+    <div class="sidebar-actions" style="display:none!important">
+      <span class="status" id="saveStatus">● Saved in this browser</span>
+      <button onclick="exportJSON()" class="primary">💾 Save & Export JSON</button>
+      <button onclick="shareTournament()" class="share-btn">🔗 Share Tournament Link</button>
+      <button onclick="chooseBackupFolder()">📁 Set Auto-Backup Folder</button>
+      <button onclick="document.getElementById('importFile').click()">Import JSON</button>
+      <button onclick="publishToGitHub()" id="publishBtn" class="deploy-btn" title="Publish to GitHub Pages">🚀 Publish</button>
+    </div>
+
+  </div> <!-- end overview tab -->
+
+  <!-- GROUPS TAB -->
+  <div id="groups" class="tab-content">
+    <div class="grid2" id="groupTables"></div>
+  </div>
+
+  <!-- SCHEDULE TAB -->
+  <div id="schedule" class="tab-content">
+    <div class="panel">
+      <h3>Full Schedule</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>#</th><th>Stage</th><th>Teams</th><th>Score</th><th>Match ID</th></tr></thead>
+        <tbody id="scheduleList"></tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <!-- KNOCKOUT TAB -->
+  <div id="knockout" class="tab-content">
+    <section class="panel">
+      <h3>Knockout Stage</h3>
+      <div id="knockoutBracket"></div>
+    </section>
+  </div>
+
+  <!-- RULES TAB -->
+  <div id="rules" class="tab-content">
+    <section class="panel rules-regulations" style="margin-top:24px">
+      <h3>📋 Rules & Regulations / নিয়ম ও বিধি</h3>
+      <div class="rules-content" style="display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:16px">
+        <div class="rules-lang">
+          <h4 style="color:#e9c36b; border-bottom:1px solid #35415a; padding-bottom:8px; margin-bottom:12px">English</h4>
+          <ol style="padding-left:20px; line-height:1.8; color:#c1cce0; font-size:14px">
+            <li>Each match will be played as best of 2 (2 matches per pairing).</li>
+            <li>Quarter Finals will be divided into 2 groups: Group A (positions 1–4) and Group B (positions 5–8). Semi Finals and Final will be single matches. There will also be a 3rd place match.</li>
+            <li>If a match is discontinued due to network issues, a rematch will be granted. If network issues occur again in the rematch, the opponent will be awarded the win. If the result is 3-1, 4-1, 5-1 or higher (goal difference ≥3) at 70–80 minutes, the opponent will be awarded the win.</li>
+            <li>Match Result screenshot must be submitted.</li>
+            <li>Penalties apply for cheating or misconduct.</li>
+            <li>Match Results cannot be changed without proof.</li>
+            <li><strong>No Match Fixing:</strong> Any attempt to influence match results will lead to investigation and punishment.</li>
+            <li>Entry Fee: 100 BDT</li>
+            <li>Player information cannot be changed without permission.</li>
+            <li>No player shall be given special privileges personally.</li>
+          </ol>
+        </div>
+        <div class="rules-lang">
+          <h4 style="color:#e9c36b; border-bottom:1px solid #35415a; padding-bottom:8px; margin-bottom:12px">বাংলা</h4>
+          <ol style="padding-left:20px; line-height:1.8; color:#c1cce0; font-size:14px">
+            <li>সবার সাথে ২টি করে ম্যাচ হবে।</li>
+            <li>কোয়ার্টার ফাইনাল ২টি গুপে বিভক্ত হবে। Group A - Group B, যারা ১ থেকে ৪ পর্যন্ত থাকবেন তারা Group A এবং ৫ থেকে ৮ পর্যন্ত যারা থাকবে তারা Group B। সেমিফাইনাল ও ফাইনাল একটা করে ম্যাচ থাকবে। এবং ৩য় ubicación নির্ধারণী থাকবে。</li>
+            <li>নেটওয়ার্কের কারণে খেলা বন্ধ হলে একটা রিম্যাচ দেওয়া হবে। রিম্যাচে আবার নেটওয়ার্ক ইস্যু হয় তাহলে বিপক্ষের প্লেয়ারকে জিত দেওয়া হবে। ফলাফল যদি ৭০ থেকে ৮০ মিনিটে ৩ বা ৪ একের অধিক থাকে (যেমন ৩-১, ৪-১, ৫-১+), তাহলেও বিপরীত প্লেয়ারকে জিত দেওয়া হবে。</li>
+            <li>Match Result-এর Screenshot জমা দিতে হবে。</li>
+            <li>Cheating বা অসদাচরণে শাস্তির নিয়ম থাকবে。</li>
+            <li>প্রমাণ ছাড়া Match Result পরিবর্তন করা যাবে না。</li>
+            <li><strong>No Match Fixing:</strong> ম্যাচের ফলাফল প্রভাবিত করার চেষ্টা করলে তদন্ত ও শাস্তি হবে。</li>
+            <li>Entry Fee- 100 BDT</li>
+            <li>অনুমতি ছাড়া Player-এর তথ্য পরিবর্তন করা যাবে না。</li>
+            <li>ব্যক্তিগতভাবে কোনো Player-কে বিশেষ সুবিধা দেওয়া যাবে না。</li>
+          </ol>
+        </div>
+      </div>
+      <style>
+        @media(max-width:700px){.rules-content{grid-template-columns:1fr!important}}
+      </style>
+    </div>
+  </div>
+
+</div> <!-- end wrap -->
 
 <script>
+/* ==========================================================
+   TOURNAMENT DATA FROM SHARE LINK (URL HASH)
+   ========================================================== */
 let data = null;
 let currentScheduleFilter = 'all';
 
-function loadFromHash() {
-  const hash = window.location.hash.slice(1);
-  if (!hash) {
-    showError('No tournament data found in link. Please use a valid share link from the tournament manager.');
+// Inject view-only badge if not already present
+document.addEventListener('DOMContentLoaded',()=>{
+  const existing=document.getElementById('viewOnlyBadge');
+  if(!existing){
+    const badge=document.createElement('div');
+    badge.id='viewOnlyBadge';
+    badge.className='view-only-badge';
+    badge.innerHTML='🔒 View Only - Tournament Data Loaded from Link';
+    document.querySelector('.wrap').prepend(badge);
+  }
+});
+
+// Load tournament data from URL hash (portable share link)
+function loadFromHash(){
+  const hash=window.location.hash.slice(1);
+  if(!hash){
+    // No hash shown - viewer mode with badge, no data loaded
+    document.body.classList.add('viewer-mode');
+    const badge=document.getElementById('viewOnlyBadge');
+    if(badge)badge.style.display='block';
+    // Hide manager-only elements
+    const sa=document.querySelector('.sidebar-actions');
+    if(sa)sa.style.display='none!important';
+    const tabsInactive=document.querySelectorAll('.tab-inactive');
+    tabsInactive.forEach(t=>t.style.display='none');
+    const tabActive=document.querySelector('.tab-active');
+    if(tabActive)tabActive.style.display='block';
     return false;
   }
-  try {
-    const json = atob(hash);
-    data = JSON.parse(json);
-    if (!data.r1Groups) {
-      data.r1Groups = currentR1Groups();
-    }
+  try{
+    const json=decodeURIComponent(escape(atob(hash)));
+    data=JSON.parse(json);
+    if(!data.r1Groups){data.r1Groups=currentR1Groups();}
+    // Activate viewer mode
+    document.body.classList.add('viewer-mode');
+    const badge=document.getElementById('viewOnlyBadge');
+    if(badge)badge.style.display='block';
+    // Hide manager-only elements
+    const sa=document.querySelector('.sidebar-actions');
+    if(sa)sa.style.display='none!important';
+    // Show only the active tab content
+    document.querySelectorAll('.tab-pane').forEach(p=>p.style.display='none');
+    document.querySelector('.tab-content.active').style.display='block';
+    // Render content from loaded data
+    renderFromLoadedData();
     return true;
-  } catch (e) {
-    showError('Invalid tournament data in link. The link may be corrupted or expired.');
+  }catch(e){
+    showError('Invalid tournament data in link.');
     return false;
   }
 }
 
-function showError(msg) {
-  document.querySelector('.wrap').innerHTML = `
-    <div class="view-only-badge">🔒 View Only</div>
-    <div class="error">
-      <h3>⚠️ Unable to Load Tournament</h3>
-      <p>${msg}</p>
-      <button class="primary" onclick="window.location.href='index.html'">Open Tournament Manager</button>
-    </div>
-  `;
+// Show error if hash is invalid
+function showError(msg){
+  document.querySelector('.wrap').innerHTML=
+    '<div class="view-only-badge">🔒 View Only</div>'+
+    '<div class="error">'+
+    '<h3>⚠️ Unable to Load Tournament</h3>'+
+    '<p>'+msg+'</p>'+
+    '<button class="primary" onclick="window.location.href=\'index.html\'">Open Tournament Manager</button>'+
+    '</div>';
 }
 
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({ '&':'&','<':'<','>':'>','"':'"',"'":''' }[c]))}
-function dateFmt(d){if(!d)return'';try{return new Date(d).toLocaleDateString(undefined,{day:'2-digit',month:'short'})}catch{return d}}
-function team(id){return data?.teams?.find(t=>t.id===id)||null}
-function nm(id){let t=team(id);return t?(t.playerName||t.clubName||t.id):'TBD'}
-function score(v){return v!==''&&v!==null&&v!==undefined&&Number.isFinite(Number(v))?Number(v):null}
-function hasScore(m){return score(m.hs)!==null && score(m.as)!==null}
-function winner(m){const h=score(m.hs),a=score(m.as);if(h===null||a===null||h===a)return null;return h>a?m.home:m.away}
-
-function standings(matches,ids){
-  let a=ids.map(id=>({id,pl:0,w:0,d:0,l:0,gf:0,ga:0,pts:0}));
-  let map=Object.fromEntries(a.map(x=>[x.id,x]));
-  for(let m of matches){
-    let h=score(m.hs),v=score(m.as);
-    if(h===null||v===null||!map[m.home]||!map[m.away])continue;
-    let x=map[m.home],y=map[m.away];
-    x.pl++;y.pl++;x.gf+=h;x.ga+=v;y.gf+=v;y.ga+=h;
-    if(h>v){x.w++;x.pts+=3;y.l++}
-    else if(h<v){y.w++;y.pts+=3;x.l++}
-    else{x.d++;y.d++;x.pts++;y.pts++}
-  }
-  return a.sort((x,y)=>y.pts-x.pts||(y.gf-y.ga)-(x.gf-x.ga)||y.gf-x.gf||nm(x.id).localeCompare(nm(y.id)))
-    .map((x,i)=>({...x,pos:i+1,gd:x.gf-x.ga}));
-}
+// -----------------------------------------------------------------
+// Render functions using the main index.html styles/data
+// -----------------------------------------------------------------
 
 function currentR1Groups(){
   if(data.r1Groups && ['A','B','C','D'].every(g=>Array.isArray(data.r1Groups[g])&&data.r1Groups[g].length===4)) return data.r1Groups;
-  let out={};
-  for(let g of 'ABCD') out[g]=[...new Set(data.r1Matches.filter(m=>m.group===g).flatMap(m=>[m.home,m.away]).filter(Boolean))];
-  if(!'ABCD'.split('').every(g=>out[g].length===4)){
-    let ids=data.teams.map(t=>t.id);
-    out={A:ids.slice(0,4),B:ids.slice(4,8),C:ids.slice(8,12),D:ids.slice(12,16)};
+  let out={}; for(let g of 'ABCD') out[g]=[...new Set(data.r1Matches.filter(m=>m.group===g).flatMap(m=>[m.home,m.away]).filter(Boolean))];
+  if(!'ABCD'.split('').every(g=>out[g].length===4)){let ids=data.teams.map(t=>t.id);out={A:ids.slice(0,4),B:ids.slice(4,8),C:ids.slice(8,12),D:ids.slice(12,16)};}
+  data.r1Groups=out; return out;
+}
+
+function getTeam(id){return data.teams.find(t=>t.id===id)||null}
+function nm(id){let t=getTeam(id);return t?(t.playerName||t.clubName||t.id):'TBD'}
+
+function renderFromLoadedData(){
+  if(!data) return;
+
+  // 1) Render group tables (using index.html styles)
+  const gContainer=document.getElementById('groupTables');
+  if(gContainer){
+    const groups=currentR1Groups();
+    let html='';
+    for(let g of 'ABCD'){
+      const gs=groups[g]||[];
+      html+=`<section class="panel"><h3>GROUP ${g} <span class="pill">${gs.length}/4 Teams</span></h3>
+        <div class="teamgrid">${gs.map(id=>{let t=getTeam(id);return t?
+          `<div class="team">
+            <div class="avatar" style="background:${t.color||'#506080'}">
+              ${t.image?`<img class="avatar" src="${t.image}" alt="${nm(id)}">`:
+                `<div>${nm(id).slice(0,2).toUpperCase()}</div>`}
+            </div>
+            <div>
+              <b>${nm(id)}</b>
+              <small>${t.clubName||''}</small>
+            </div>
+          </div>`:
+          `<div class="team">${nm(id)}</div>`}).join('')}</div></section>`);
+    }
+    gContainer.innerHTML=html;
   }
-  return out;
-}
 
-function r1Seeds(){
-  let o={};
-  for(let g of 'ABCD'){
-    const st=standings(data.r1Matches.filter(m=>m.group===g), currentR1Groups()[g]);
-    if(st.length<3) continue;
-    st.slice(0,3).forEach((x,i)=>o[g+(i+1)]=x.id);
+  // 2) Render schedule (using index.html match style)
+  const schedContainer=document.getElementById('scheduleList');
+  if(schedContainer){
+    const all=[...data.r1Matches,...data.r12Matches,...data.knockout.qf,...data.knockout.sf,...data.knockout.final];
+    let out='';
+    const kv=knockoutView();
+    // Schedule matches in order
+    const scheduleMatches=[];
+    for(let m of data.r1Matches) scheduleMatches.push({...m,stage:'Round 1',group:m.group,resolved:false});
+    for(let m of data.r12Matches) scheduleMatches.push({...m,stage:'Round 12',group:m.group,resolved:true});
+    kv.qf.forEach((m,i)=>scheduleMatches.push({...m,stage:'Quarter Final',group:'KO',resolved:true}));
+    kv.sf.forEach((m,i)=>scheduleMatches.push({...m,stage:'Semi Final',group:'KO',resolved:true}));
+    scheduleMatches.push({...kv.f,stage:'Grand Final',group:'KO',resolved:true});
+
+    // Separate completed vs upcoming
+    const completed=scheduleMatches.filter(m=>score(m.hs)!==null&&score(m.as)!==null);
+    const upcoming=scheduleMatches.filter(m=>!completed.includes(m));
+
+    // Upcoming matches
+    if(upcoming.length>0){
+      upcoming.forEach(m=>{
+        const hc=m.home?`<div class="side home"><img class="mini-avatar" src="${getTeam(m.home)?.image||''}" alt="${nm(m.home)}"></div>`:
+          `<div class="side home"><div class="mini-avatar">${(nm(m.home)||'').slice(0,2)}</div></div>`;
+        const ac=m.away?`<div class="side away"><img class="mini-avatar" src="${getTeam(m.away)?.image||''}" alt="${nm(m.away)}"></div>`:
+          `<div class="side away"><div class="mini-avatar">${(nm(m.away)||'').slice(0,2)}</div></div>`;
+        out+=`<div class="match ${m.resolved?'completed':''}">
+          ${hc}
+          <div class="score">${score(m.hs)!==null&&score(m.as)!==null?`${score(m.hs)} - ${score(m.as)}`:'vs'}</div>
+          ${ac}
+          <div class="meta">${m.stage}${m.group?' · Group '+m.group:''} · ${dateFmt(m.date)}</div>
+        </div>`);
+      });
+    }
+
+    // Completed matches
+    if(completed.length>0){
+      completed.forEach(m=>{
+        const hc=m.home?`<div class="side home"><img class="mini-avatar" src="${getTeam(m.home)?.image||''}" alt="${nm(m.home)}"></div>`:
+          `<div class="side home"><div class="mini-avatar">${(nm(m.home)||'').slice(0,2)}</div></div>`;
+        const ac=m.away?`<div class="side away"><img class="mini-avatar" src="${getTeam(m.away)?.image||''}" alt="${nm(m.away)}"></div>`:
+          `<div class="side away"><div class="mini-avatar">${(nm(m.away)||'').slice(0,2)}</div></div>`;
+        out+=`<div class="match completed">
+          ${hc}
+          <div class="score">${score(m.hs)} - ${score(m.as)}</div>
+          ${ac}
+          <div class="meta">${m.stage}${m.group?' · Group '+m.group:''} · ${dateFmt(m.date)}</div>
+        </div>`);
+      });
+    }
+
+    if(out===''){
+      out='<div class="empty">No matches found</div>';
+    }
+    schedContainer.innerHTML=out;
   }
-  return o;
-}
 
-function r12Distribution(){
-  let s=r1Seeds();
-  return {
-    A:['A1','B2','C3','D1','A2','B3'].map(k=>({seed:k,id:s[k]})).filter(x=>x.id),
-    B:['A3','B1','C1','D2','C2','D3'].map(k=>({seed:k,id:s[k]})).filter(x=>x.id)
-  };
-}
-
-function r12Assignments(){let d=r12Distribution();return {A:d.A.map(x=>x.id),B:d.B.map(x=>x.id)}}
-
-function resolvedR12(m){let s=r1Seeds();return {...m,home:s[m.homeSeed]||m.home,away:s[m.awaySeed]||m.away}}
-
-function r12Stand(g){let ids=r12Assignments()[g];return standings(data.r12Matches.filter(m=>m.group===g).map(resolvedR12),ids)}
-
-function r12Seeds(){let o={};for(let g of ['A','B'])r12Stand(g).slice(0,4).forEach((x,i)=>o[g+(i+1)]=x.id);return o}
-
-function knockoutView(){
-  let s=r12Seeds();
-  let pairs=[['A1','B4'],['A2','B3'],['B1','A4'],['B2','A3']];
-  let q=data.knockout.qf.map((m,i)=>({...m,home:s[pairs[i][0]]||m.home,away:s[pairs[i][1]]||m.away}));
-  let winners=q.map(m=>{let h=score(m.hs),a=score(m.as);if(!m.home||!m.away||h===null||a===null||h===a)return null;return h>a?m.home:m.away});
-  let sf=data.knockout.sf.map((m,i)=>({...m,home:winners[i*2]||m.home,away:winners[i*2+1]||m.away}));
-  let sw=sf.map(m=>{let h=score(m.hs),a=score(m.as);if(!m.home||!m.away||h===null||a===null||h===a)return null;return h>a?m.home:m.away});
-  let f={...data.knockout.final[0],home:sw[0]||data.knockout.final[0].home,away:sw[1]||data.knockout.final[0].away};
-  return {q,sf,f};
-}
-
-function getTeamMiniCard(teamId){
-  const t=team(teamId);
-  if(!t) return `<span class="mini-name">${esc(teamId)}</span>`;
-  const avatar=`<span class="mini-avatar" style="background:${t.color||'#506080'}">${esc((t.playerName||t.id).slice(0,2).toUpperCase())}</span>`;
-  return `<span class="news-team">${avatar}<span class="mini-name">${esc(t.playerName||t.id)}</span></span>`;
-}
-
-function getTeamCardMini(teamId){
-  const t=team(teamId);
-  if(!t) return `<div class="mini-card"><span class="mini-name">${esc(teamId)}</span></div>`;
-  const avatar=`<span class="mini-avatar" style="background:${t.color||'#506080'}">${esc((t.playerName||t.id).slice(0,2).toUpperCase())}</span>`;
-  return `<div class="mini-card player-card-mini" title="${esc(t.playerName||t.id)}">${avatar}<span class="mini-name">${esc(t.playerName||t.id)}</span></div>`;
-}
-
-function renderStats(){
-  const el=document.getElementById('stats');
-  if(!el) return;
-  const completed=([...data.r1Matches,...data.r12Matches,...data.knockout.qf,...data.knockout.sf,...data.knockout.final]).filter(hasScore).length;
-  const qualified=r12Assignments().A.length+r12Assignments().B.length;
-  el.innerHTML=`
-    ${stat(data.teams.length,'Registered Teams')}
-    ${stat(completed,'Matches Played')}
-    ${stat(qualified,'Round 12 Qualifiers')}
-    ${stat('Dec 25','Grand Final')}
-  `;
-}
-function stat(val,label){return `<div class="stat"><b>${val}</b><span>${label}</span></div>`}
-
-function renderLogo(){
-  const img=document.getElementById('logoImg');
-  const logo=data?.settings?.logo || '';
-  if(img && logo) img.src=logo;
-}
-
-function switchTab(tab){
-  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
-  document.querySelectorAll('.tab-content').forEach(c=>c.classList.toggle('active',c.id===tab));
-}
-
-function setScheduleFilter(filter){
-  currentScheduleFilter=filter;
-  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.toggle('active',b.dataset.filter===filter));
-  renderSchedule();
-}
-
-function renderGroupTables(){
-  const container=document.getElementById('groupTables');
-  if(!container) return;
-  const groups=currentR1Groups();
-  let html='';
-  for(let g of 'ABCD'){
-    const st=standings(data.r1Matches.filter(m=>m.group===g), groups[g]);
-    html+=`<div class="panel"><h3>Group ${g}</h3><table class="table"><thead><tr><th class="pos">#</th><th>Team</th><th>Pld</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>Pts</th></tr></thead><tbody>`;
-    st.forEach(t=>{
-      const cls=t.pos<=3?'style="color:var(--gold)"':'';
-      html+=`<tr${cls}><td class="pos">${t.pos}</td><td class="team">${teamAvatar(t.id)} ${esc(nm(t.id))}</td><td>${t.pl}</td><td>${t.w}</td><td>${t.d}</td><td>${t.l}</td><td>${t.gf}</td><td>${t.ga}</td><td>${t.gd>=0?'+':''}${t.gd}</td><td>${t.pts}</td></tr>`;
+  // 3) Render knockout bracket (simplified)
+  function renderKO(){
+    const kContainer=document.getElementById('knockoutBracket');
+    if(!kContainer) return;
+    const kv=knockoutView();
+    let html='';
+    kv.qf.forEach((m,i)=>{
+      const w=winner(m);
+      const completed=score(m.hs)!==null;
+      html+=`<div class="ko-match ${completed?'completed':''}">
+        <div class="ko-teams">
+          <div class="ko-team ${w===m.home?'winner':''}">
+            <div class="team-info">${getTeam(m.home)?`<img class="mini-avatar" src="${getTeam(m.home).image||''}" alt="${nm(m.home)}">`:
+              `<div class="mini-avatar">${(nm(m.home)||'').slice(0,2)}</div>`}</div>
+            <span class="score">${completed?score(m.hs):''}</span>
+          </div>
+          <div class="ko-team ${w===m.away?'winner':''}">
+            <div class="team-info">${getTeam(m.away)?`<img class="mini-avatar" src="${getTeam(m.away).image||''}" alt="${nm(m.away)}">`:
+              `<div class="mini-avatar">${(nm(m.away)||'').slice(0,2)}</div>`}</div>
+            <span class="score">${completed?score(m.as):''}</span>
+          </div>
+        </div>
+      </div>`);
     });
-    html+=`</tbody></table></div>`;
-  }
-  container.innerHTML=html;
-}
-
-function teamAvatar(id){
-  const t=team(id);
-  if(!t) return `<span class="avatar">?</span>`;
-  return `<span class="avatar" style="background:${t.color||'#506080'}">${esc((t.playerName||t.id).slice(0,2).toUpperCase())}</span>`;
-}
-
-function renderSchedule(){
-  const container=document.getElementById('scheduleList');
-  if(!container) return;
-  let allMatches=[];
-  for(let m of data.r1Matches){
-    allMatches.push({...m, stage:'Round 1', group:m.group, resolved:false});
-  }
-  for(let m of data.r12Matches){
-    const res=resolvedR12(m);
-    allMatches.push({...m, stage:'Round 12', group:m.group, home:res.home, away:res.away, resolved:true});
-  }
-  const kv=knockoutView();
-  for(let m of kv.qf) allMatches.push({...m, stage:'Quarter Final', group:'KO', resolved:true});
-  for(let m of kv.sf) allMatches.push({...m, stage:'Semi Final', group:'KO', resolved:true});
-  allMatches.push({...kv.f, stage:'Grand Final', group:'KO', resolved:true});
-
-  let filtered=allMatches;
-  if(currentScheduleFilter==='upcoming') filtered=allMatches.filter(m=>!hasScore(m));
-  else if(currentScheduleFilter==='completed') filtered=allMatches.filter(m=>hasScore(m));
-
-  filtered.sort((a,b)=>new Date(a.date)-new Date(b.date));
-
-  if(filtered.length===0){
-    container.innerHTML=`<div class="empty">No matches found for this filter</div>`;
-    return;
-  }
-
-  let html='';
-  let currentStage='', currentGroup='';
-  for(let m of filtered){
-    if(m.stage!==currentStage){
-      currentStage=m.stage;
-      currentGroup='';
-      html+=`<h3 style="color:var(--gold);margin:20px 0 12px;font-size:16px;text-transform:uppercase;letter-spacing:.08em">${currentStage}</h3>`;
-    }
-    if(m.group && m.group!==currentGroup && m.stage==='Round 1'){
-      currentGroup=m.group;
-      html+=`<h4 style="color:var(--muted);margin:16px 0 8px;font-size:13px">Group ${currentGroup}</h4>`;
-    }
-    else if(m.group && m.group!==currentGroup && m.stage==='Round 12'){
-      currentGroup=m.group;
-      html+=`<h4 style="color:var(--muted);margin:16px 0 8px;font-size:13px">Round 12 Group ${currentGroup}</h4>`;
-    }
-    const completed=hasScore(m);
-    const homeCard=getTeamCardMini(m.home);
-    const awayCard=getTeamCardMini(m.away);
-    html+=`<div class="schedule-match ${completed?'completed':''}>
-      <div class="schedule-side home">${homeCard}</div>
-      <div class="schedule-score">${completed?`${score(m.hs)} - ${score(m.as)}`:'vs'}</div>
-      <div class="schedule-side away">${awayCard}</div>
-      <div class="schedule-meta">${m.stage}${m.group?' · Group '+m.group:''} · ${dateFmt(m.date)}</div>
-    </div>`;
-  }
-  container.innerHTML=html;
-}
-
-function renderKnockout(){
-  const container=document.getElementById('knockoutBracket');
-  if(!container) return;
-  const kv=knockoutView();
-  let html='';
-  kv.qf.forEach((m,i)=>{
-    const w=winner(m);
-    const completed=hasScore(m);
-    html+=`<div class="ko-match ${completed?'completed':''}>
+    kv.sf.forEach((m,i)=>{
+      const w=winner(m);
+      const completed=score(m.hs)!==null;
+      html+=`<div class="ko-match ${completed?'completed':''}">
+        <div class="ko-teams">
+          <div class="ko-team ${w===m.home?'winner':''}">
+            <div class="team-info">${getTeam(m.home)?`<img class="mini-avatar" src="${getTeam(m.home).image||''}" alt="${nm(m.home)}">`:
+              `<div class="mini-avatar">${(nm(m.home)||'').slice(0,2)}</div>`}</div>
+            <span class="score">${completed?score(m.hs):''}</span>
+          </div>
+          <div class="ko-team ${w===m.away?'winner':''}">
+            <div class="team-info">${getTeam(m.away)?`<img class="mini-avatar" src="${getTeam(m.away).image||''}" alt="${nm(m.away)}">`:
+              `<div class="mini-avatar">${(nm(m.away)||'').slice(0,2)}</div>`}</div>
+            <span class="score">${completed?score(m.as):''}</span>
+          </div>
+        </div>
+      </div>`);
+    });
+    const f=kv.f;
+    const fw=winner(f);
+    html+=`<div class="ko-match ${score(f.hs)!==null?'completed':''}">
       <div class="ko-teams">
-        <div class="ko-team ${w===m.home?'winner':''}>
-          <div class="team-info">${getTeamCardMini(m.home)}</div>
-          <span class="score">${completed?score(m.hs):''}</span>
+        <div class="ko-team ${fw===f.home?'winner':''}">
+          <div class="team-info">${getTeam(f.home)?`<img class="mini-avatar" src="${getTeam(f.home).image||''}" alt="${nm(f.home)}">`:
+            `<div class="mini-avatar">${(nm(f.home)||'').slice(0,2)}</div>`}</div>
+          <span class="score">${score(f.hs)}</span>
         </div>
-        <div class="ko-team ${w===m.away?'winner':''}>
-          <div class="team-info">${getTeamCardMini(m.away)}</div>
-          <span class="score">${completed?score(m.as):''}</span>
+        <div class="ko-team ${fw===f.away?'winner':''}">
+          <div class="team-info">${getTeam(f.away)?`<img class="mini-avatar" src="${getTeam(f.away).image||''}" alt="${nm(f.away)}">`:
+            `<div class="mini-avatar">${(nm(f.away)||'').slice(0,2)}</div>`}</div>
+          <span class="score">${score(f.as)}</span>
         </div>
-      </div>`;
-  });
-  kv.sf.forEach((m,i)=>{
-    const w=winner(m);
-    const completed=hasScore(m);
-    html+=`<div class="ko-match ${completed?'completed':''}>
-      <div class="ko-teams">
-        <div class="ko-team ${w===m.home?'winner':''}>
-          <div class="team-info">${getTeamCardMini(m.home)}</div>
-          <span class="score">${completed?score(m.hs):''}</span>
-        </div>
-        <div class="ko-team ${w===m.away?'winner':''}>
-          <div class="team-info">${getTeamCardMini(m.away)}</div>
-          <span class="score">${completed?score(m.as):''}</span>
-        </div>
-      </div>`;
-  });
-  const f=kv.f;
-  const fw=winner(f);
-  const fcompleted=hasScore(f);
-  html+=`<div class="ko-match ${fcompleted?'completed':''}>
-    <div class="ko-teams">
-      <div class="ko-team ${fw===f.home?'winner':''}>
-        <div class="team-info">${getTeamCardMini(f.home)}</div>
-        <span class="score">${fcompleted?score(f.hs):''}</span>
-      </div>
-      <div class="ko-team ${fw===f.away?'winner':''}>
-        <div class="team-info">${getTeamCardMini(f.away)}</div>
-        <span class="score">${fcompleted?score(f.as):''}</span>
       </div>
     </div>`;
+    kContainer.innerHTML=html;
   }
-  container.innerHTML=html;
+  renderKO();
+
+  // 4) Render rules (already in HTML, just ensure visibility)
+  document.querySelectorAll('.tab-pane')[3].style.display='block'; // rules tab
+
+  // 5) Render news line from data
+  renderNewsLineFromData();
 }
 
-function getRecentResults(limit=3){
-  const results=[];
-  for(let m of data.r1Matches){
-    if(hasScore(m)) results.push({...m, stage:'Round 1', home:m.home, away:m.away});
-  }
-  for(let m of data.r12Matches){
-    if(hasScore(m)){
-      const res=resolvedR12(m);
-      results.push({...m, stage:'Round 12', home:res.home, away:res.away});
-    }
-  }
-  for(let m of [...data.knockout.qf,...data.knockout.sf,...data.knockout.final]){
-    if(hasScore(m)){
-      results.push({...m, stage:m.id.startsWith('QF')?'Quarter Final':m.id.startsWith('SF')?'Semi Final':'Grand Final'});
-    }
-  }
-  results.sort((a,b)=>new Date(b.date)-new Date(a.date));
-  return results.slice(0,limit);
-}
+// ---- Helper: score ----
+function score(v){return v!==''&&v!==null&&v!==undefined&&Number.isFinite(Number(v))?Number(v):null}
 
-function getUpcomingMatches(limit=3){
-  const matches=[];
-  for(let m of data.r1Matches){
-    if(!hasScore(m)) matches.push({...m, stage:'Round 1', home:m.home, away:m.away});
-  }
-  for(let m of data.r12Matches){
-    if(!hasScore(m)){
-      const res=resolvedR12(m);
-      matches.push({...m, stage:'Round 12', home:res.home, away:res.away});
-    }
-  }
-  for(let m of [...data.knockout.qf,...data.knockout.sf,...data.knockout.final]){
-    if(!hasScore(m)){
-      matches.push({...m, stage:m.id.startsWith('QF')?'Quarter Final':m.id.startsWith('SF')?'Semi Final':'Grand Final'});
-    }
-  }
-  matches.sort((a,b)=>new Date(a.date)-new Date(b.date));
-  return matches.slice(0,limit);
-}
+// ---- Helper: date format ----
+function dateFmt(d){if(!d)return'';let dt=new Date(d+'T00:00:00');return dt.toLocaleDateString('en-GB',{day:'2-digit',month:'short'})}
 
-function renderNewsLine(){
-  const container=document.getElementById('news-line');
-  if(!container) return;
+// ---- News line from data ----
+function renderNewsLineFromData(){
+  const container=document.querySelector('.news-carousel .news-track');
+  if(!container||!data) return;
 
   const recent=getRecentResults(6);
   const upcoming=getUpcomingMatches(6);
 
-  const buildTrack=(items, type)=>{
+  const buildTrack=(items,type)=>{
     if(items.length===0){
       return `<div class="news-section">
         <div class="news-label ${type}">${type==='result'?'📰 Latest Results':'⏰ Upcoming Matches'}</div>
@@ -569,8 +854,8 @@ function renderNewsLine(){
       </div>`;
     }
     return items.map(m=>{
-      const homeCard=getTeamMiniCard(m.home);
-      const awayCard=getTeamMiniCard(m.away);
+      const homeCard=`<div class="news-team-big"><img class="news-avatar" src="${getTeam(m.home)?.image||''}" alt="${nm(m.home)}"></div>`;
+      const awayCard=`<div class="news-team-big"><img class="news-avatar" src="${getTeam(m.away)?.image||''}" alt="${nm(m.away)}"></div>`;
       const isResult=type==='result';
       return `<div class="news-card ${type}">
         <div class="news-card-header">
@@ -590,171 +875,173 @@ function renderNewsLine(){
   const recentTrack=buildTrack(recent,'result');
   const upcomingTrack=buildTrack(upcoming,'upcoming');
 
-  const html=`
-  <div class="news-container">
-    <div class="news-carousel" id="newsCarousel">
-      <div class="news-track">
-        ${recentTrack}
-        <div class="news-divider"></div>
-        ${upcomingTrack}
-        <div class="news-divider"></div>
-        ${recentTrack}
-        <div class="news-divider"></div>
-        ${upcomingTrack}
-      </div>
-    </div>
-  </div>
-  `;
-
-  container.innerHTML=html;
+  container.innerHTML=
+    `<div class="news-section">${recentTrack}</div>
+     <div class="news-divider"></div>
+     <div class="news-section">${upcomingTrack}</div>`;
 }
 
-function renderStats(){
-  const el=document.getElementById('stats');
-  if(!el) return;
-  const completed=([...data.r1Matches,...data.r12Matches,...data.knockout.qf,...data.knockout.sf,...data.knockout.final]).filter(hasScore).length;
-  const qualified=r12Assignments().A.length+r12Assignments().B.length;
-  el.innerHTML=`
-    ${stat(data.teams.length,'Registered Teams')}
-    ${stat(completed,'Matches Played')}
-    ${stat(qualified,'Round 12 Qualifiers')}
-    ${stat('Dec 25','Grand Final')}
-  `;
+// ---- getRecentResults / getUpcomingMatches (lifted from index) ----
+function getRecentResults(limit=6){
+  const all=[...data.r1Matches,...data.r12Matches,...data.knockout.qf,...data.knockout.sf,...data.knockout.final];
+  const withScore=all.filter(m=>score(m.hs)!==null&&score(m.as)!==null);
+  return withScore.slice(0,limit).map(m=>({
+    id:m.id, stage:m.stage||'', group:m.group||'', date:m.date,
+    home:m.home, away:m.away,
+    hs:score(m.hs), as:score(m.as)
+  }));
 }
-function stat(val,label){return `<div class="stat"><b>${val}</b><span>${label}</span></div>`}
-
-function renderLogo(){
-  const img=document.getElementById('logoImg');
-  const logo=data?.settings?.logo || '';
-  if(img && logo) img.src=logo;
-}
-
-function switchTab(tab){
-  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
-  document.querySelectorAll('.tab-content').forEach(c=>c.classList.toggle('active',c.id===tab));
+function getUpcomingMatches(limit=6){
+  const all=[...data.r1Matches,...data.r12Matches,...data.knockout.qf,...data.knockout.sf,...data.knockout.final];
+  const withoutScore=all.filter(m=>score(m.hs)===null);
+  return withoutScore.slice(0,limit).map(m=>({
+    id:m.id, stage:m.stage||'', group:m.group||'', date:m.date,
+    home:m.home, away:m.away
+  })));
 }
 
-function setScheduleFilter(filter){
-  currentScheduleFilter=filter;
-  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.toggle('active',b.dataset.filter===filter));
-  renderSchedule();
-}
-
-function getRecentResults(limit=3){
-  const results=[];
-  for(let m of data.r1Matches){
-    if(hasScore(m)) results.push({...m, stage:'Round 1', home:m.home, away:m.away});
+// ---- knockout view helper ----
+function knockoutView(){
+  let s=[...data.r1Groups['A'],...data.r1Groups['B'],...data.r1Groups['C'],...data.r1Groups['D']].slice(0,8);
+  return {
+    qf:[{id:'QF1',label:'Quarterfinal 1',home:s[0]||null,away:s[7]||null,hs:'',as:''},{id:'QF2',label:'Quarterfinal 2',home:s[1]||null,away:s[6]||null,hs:'',as:''},{id:'QF3',label:'Quarterfinal 3',home:s[2]||null,away:s[5]||null,hs:'',as:''},{id:'QF4',label:'Quarterfinal 4',home:s[3]||null,away:s[4]||null,hs:'',as:''}],
+    sf:[{id:'SF1',label:'Semifinal 1',home:null,away:null,hs:'',as:''},{id:'SF2',label:'Semifinal 2',home:null,away:null,hs:'',as:''}],
+    final:[{id:'FIN',label:'Grand Final',home:null,away:null,hs:'',as:''}]
   }
-  for(let m of data.r12Matches){
-    if(hasScore(m)){
-      const res=resolvedR12(m);
-      results.push({...m, stage:'Round 12', home:res.home, away:res.away});
-    }
-  }
-  for(let m of [...data.knockout.qf,...data.knockout.sf,...data.knockout.final]){
-    if(hasScore(m)){
-      results.push({...m, stage:m.id.startsWith('QF')?'Quarter Final':m.id.startsWith('SF')?'Semi Final':'Grand Final'});
-    }
-  }
-  results.sort((a,b)=>new Date(b.date)-new Date(a.date));
-  return results.slice(0,limit);
 }
 
-function getUpcomingMatches(limit=3){
-  const matches=[];
-  for(let m of data.r1Matches){
-    if(!hasScore(m)) matches.push({...m, stage:'Round 1', home:m.home, away:m.away});
-  }
-  for(let m of data.r12Matches){
-    if(!hasScore(m)){
-      const res=resolvedR12(m);
-      matches.push({...m, stage:'Round 12', home:res.home, away:res.away});
-    }
-  }
-  for(let m of [...data.knockout.qf,...data.knockout.sf,...data.knockout.final]){
-    if(!hasScore(m)){
-      matches.push({...m, stage:m.id.startsWith('QF')?'Quarter Final':m.id.startsWith('SF')?'Semi Final':'Grand Final'});
-    }
-  }
-  matches.sort((a,b)=>new Date(a.date)-new Date(b.date));
-  return matches.slice(0,limit);
+// ---- winner helper ----
+function winner(m){
+  if(!m.home||!m.away) return null;
+  const hs=score(m.hs),as=score(m.as);
+  if(hs===null||as===null||hs===as) return null;
+  return hs>as?m.home:m.away;
 }
 
-function renderKnockout(){
-  const container=document.getElementById('knockoutBracket');
-  if(!container) return;
-  const kv=knockoutView();
-  let html='';
-  kv.qf.forEach((m,i)=>{
-    const w=winner(m);
-    const completed=hasScore(m);
-    html+=`<div class="ko-match ${completed?'completed':''}>
-      <div class="ko-teams">
-        <div class="ko-team ${w===m.home?'winner':''}>
-          <div class="team-info">${getTeamCardMini(m.home)}</div>
-          <span class="score">${completed?score(m.hs):''}</span>
-        </div>
-        <div class="ko-team ${w===m.away?'winner':''}>
-          <div class="team-info">${getTeamCardMini(m.away)}</div>
-          <span class="score">${completed?score(m.as):''}</span>
-        </div>
-      </div>`;
-    });
-  });
-  kv.sf.forEach((m,i)=>{
-    const w=winner(m);
-    const completed=hasScore(m);
-    html+=`<div class="ko-match ${completed?'completed':''}>
-      <div class="ko-teams">
-        <div class="ko-team ${w===m.home?'winner':''}>
-          <div class="team-info">${getTeamCardMini(m.home)}</div>
-          <span class="score">${completed?score(m.hs):''}</span>
-        </div>
-        <div class="ko-team ${w===m.away?'winner':''}>
-          <div class="team-info">${getTeamCardMini(m.away)}</div>
-          <span class="score">${completed?score(m.as):''}</span>
-        </div>
-      </div>`;
-  });
-  const f=kv.f;
-  const fw=winner(f);
-  const fcompleted=hasScore(f);
-  html+=`<div class="ko-match ${fcompleted?'completed':''}>
-    <div class="ko-teams">
-      <div class="ko-team ${fw===f.home?'winner':''}>
-        <div class="team-info">${getTeamCardMini(f.home)}</div>
-        <span class="score">${fcompleted?score(f.hs):''}</span>
-      </div>
-      <div class="ko-team ${fw===f.away?'winner':''}>
-        <div class="team-info">${getTeamCardMini(f.away)}</div>
-        <span class="score">${fcompleted?score(f.as):''}</span>
-      </div>
-    </div>`;
-  }
-  container.innerHTML=html;
-}
-
-function getTeamMiniCard(teamId){
-  const t=team(teamId);
-  if(!t) return `<span class="mini-name">${esc(teamId)}</span>`;
-  const avatar=`<span class="mini-avatar" style="background:${t.color||'#506080'}">${esc((t.playerName||t.id).slice(0,2).toUpperCase())}</span>`;
-  return `<span class="news-team">${avatar}<span class="mini-name">${esc(t.playerName||t.id)}</span></span>`;
-}
-
-function render(){
-  if(!data) return;
-  renderStats();
-  renderLogo();
-  renderNewsLine();
-  renderGroupTables();
-  renderSchedule();
-  renderKnockout();
-}
-
-if(loadFromHash()){
-  render();
-  window.addEventListener('hashchange',()=>loadFromHash()&&render());
-}
+/* ==========================================================
+   INITIALIZE: try hash, otherwise show viewer mode
+   ========================================================== */
+loadFromHash();
 </script>
+
+<!-- News animation CSS (adapted from index.html) -->
+<style>
+/* News animation */
+.news-line{margin:16px 0}
+.news-container{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:16px;
+  overflow:hidden;
+  position:relative
+}
+.news-carousel{
+  display:flex;
+  gap:24px;
+  animation:newsScroll 30s linear infinite;
+  width:max-content
+}
+.news-carousel:hover{animation-play-state:paused}
+@keyframes newsScroll{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(-50%)}
+}
+@keyframes pulse{
+  0%,100%{opacity:1;transform:scale(1)}
+  50%{opacity:.5;transform:scale(1.2)}
+}
+
+/* News section styles (adapted from index) */
+.news-section{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  min-width:380px;
+  flex-shrink:0
+}
+.news-label{
+  font-size:11px;font-weight:800;color:var(--gold);
+  letter-spacing:.1em;text-transform:uppercase;
+  display:flex;align-items:center;gap:8px;margin-bottom:8px
+}
+.news-label::before{
+  content:'';width:8px;height:8px;border-radius:50%;
+  animation:pulse 1.5s ease-in-out infinite
+}
+.news-label.result::before{background:var(--accent)}
+.news-label.upcoming::before{background:var(--blue)}
+.news-items{display:flex;flex-direction:column;gap:10px}
+.news-card{
+  background:linear-gradient(135deg,var(--panel2),var(--panel));
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:16px;
+  transition:all .3s ease;position:relative;overflow:hidden
+}
+.news-card::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent);opacity:0;transition:opacity .3s
+}
+.news-card.upcoming::before{background:var(--blue)}
+.news-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 12px 32px #0008;border-color:var(--gold)
+}
+.news-card:hover::before{opacity:1}
+.news-card-header{
+  display:flex;align-items:center;gap:10px;margin-bottom:12px
+}
+.news-badge{
+  font-size:10px;font-weight:700;padding:4px 10px;border-radius:20px;
+  text-transform:uppercase;letter-spacing:.05em;color:#082019;background:var(--accent)
+}
+.news-card.upcoming .news-badge{background:var(--blue);color:#082019}
+.news-stage{
+  font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em
+}
+.news-match{
+  display:flex;align-items:center;justify-content:center;gap:20px
+}
+.news-team-big{
+  display:flex;flex-direction:column;align-items:center;gap:8px;flex:1;min-width:0
+}
+.news-avatar-wrap{position:relative;width:72px;height:72px}
+.news-avatar{
+  width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid var(--line);background:var(--panel2)
+}
+.news-avatar-placeholder{
+  width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:#fff;border:3px solid var(--line)
+}
+.news-team-name{
+  font-weight:700;font-size:14px;color:var(--text);
+  text-align:center;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap
+}
+.news-vs-big{
+  font-size:28px;font-weight:800;color:var(--gold);
+  text-shadow:0 0 16px #e9c36b88;letter-spacing:.1em
+}
+.news-score-big{
+  font-size:28px;font-weight:800;color:var(--accent);min-width:80px;text-align:center
+}
+.news-date{
+  font-size:11px;color:var(--muted);margin-top:8px;text-align:center
+}
+.news-divider{
+  width:1px;height:80px;
+  background:linear-gradient(var(--line),var(--gold),var(--line));
+  margin:0 12px;flex-shrink:0
+}
+@media(max-width:900px){
+  .news-carousel{animation:none}
+  .news-track{flex-wrap:wrap;justify-content:center}
+  .news-section{min-width:calc(50% - 12px)}
+  .news-avatar,.news-avatar-placeholder{width:56px;height:56px}
+  .news-vs-big{font-size:22px}
+}
+@media(max-width:600px){
+  .news-section{min-width:100%}
+  .news-divider{width:80px;height:1px;margin:12px 0}
+}
+</style>
 </body>
 </html>

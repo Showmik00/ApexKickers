@@ -3,8 +3,8 @@
   "configurations": [
     {
       "name": "apex-kickers",
-      "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "8085"],
+      "runtimeExecutable": "dotnet-serve",
+      "runtimeArgs": ["-p", "8085", "-d", "."],
       "port": 8085
     }
   ]
